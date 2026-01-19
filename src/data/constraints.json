@@ -1,0 +1,110 @@
+[
+  {
+    "id": "constraint-acyclic",
+    "name": "Acyclicity",
+    "description": "The graph must not contain any cycles.",
+    "constraintType": "structural",
+    "rule": "No path exists that starts and ends at the same node",
+    "severity": "required",
+    "violationEffect": "Hierarchical layouts like Dagre will fail or produce incorrect results"
+  },
+  {
+    "id": "constraint-connected",
+    "name": "Connectedness",
+    "description": "All nodes must be reachable from any other node (for undirected) or from a root (for directed).",
+    "constraintType": "structural",
+    "rule": "Every node must be part of the connected component",
+    "severity": "recommended",
+    "violationEffect": "Disconnected components may be placed arbitrarily, breaking visual coherence"
+  },
+  {
+    "id": "constraint-single-root",
+    "name": "Single Root",
+    "description": "The graph must have exactly one root node with no incoming edges.",
+    "constraintType": "structural",
+    "rule": "Exactly one node has in-degree of zero",
+    "severity": "required",
+    "violationEffect": "Breadth-first and tree layouts cannot determine starting point"
+  },
+  {
+    "id": "constraint-hierarchy",
+    "name": "Proper Hierarchy",
+    "description": "Parent-child relationships must be strictly hierarchical with no cross-level edges.",
+    "constraintType": "structural",
+    "rule": "Edges only connect nodes at adjacent hierarchy levels",
+    "severity": "recommended",
+    "violationEffect": "Layered layouts produce edge crossings and visual noise"
+  },
+  {
+    "id": "constraint-compound-nesting",
+    "name": "Valid Compound Nesting",
+    "description": "Compound nodes must form a valid tree structure (no overlapping containment).",
+    "constraintType": "structural",
+    "rule": "Each node has at most one parent compound node",
+    "severity": "required",
+    "violationEffect": "Compound-aware layouts like CoSE will fail or produce overlapping nodes"
+  },
+  {
+    "id": "constraint-max-nodes",
+    "name": "Node Count Limit",
+    "description": "The total number of nodes should not exceed layout algorithm limits.",
+    "constraintType": "performance",
+    "rule": "Node count should be within layout-specific limits",
+    "severity": "recommended",
+    "violationEffect": "Layout becomes slow, unresponsive, or produces visual chaos"
+  },
+  {
+    "id": "constraint-edge-density",
+    "name": "Edge Density Limit",
+    "description": "The ratio of edges to nodes should remain manageable.",
+    "constraintType": "performance",
+    "rule": "Edge count should not exceed 3-5x node count for most layouts",
+    "severity": "recommended",
+    "violationEffect": "Graph becomes hairball, edges overlap, cognitive overload"
+  },
+  {
+    "id": "constraint-labeled-nodes",
+    "name": "Node Labels Required",
+    "description": "All nodes should have human-readable labels.",
+    "constraintType": "data-quality",
+    "rule": "Every node must have a non-empty label property",
+    "severity": "recommended",
+    "violationEffect": "Users cannot identify nodes without additional interaction"
+  },
+  {
+    "id": "constraint-typed-edges",
+    "name": "Typed Edges",
+    "description": "All edges should have explicit relationship types.",
+    "constraintType": "semantic",
+    "rule": "Every edge must have a type property",
+    "severity": "recommended",
+    "violationEffect": "Relationship meaning is ambiguous, reasoning becomes unreliable"
+  },
+  {
+    "id": "constraint-no-self-loops",
+    "name": "No Self-Loops",
+    "description": "Nodes should not have edges pointing to themselves.",
+    "constraintType": "structural",
+    "rule": "No edge has the same source and target",
+    "severity": "recommended",
+    "violationEffect": "Self-loops can confuse layouts and suggest recursive relationships incorrectly"
+  },
+  {
+    "id": "constraint-bipartite-structure",
+    "name": "Bipartite Structure",
+    "description": "Nodes must belong to exactly one of two disjoint sets, with edges only between sets.",
+    "constraintType": "structural",
+    "rule": "Graph must be 2-colorable with no edges within a color class",
+    "severity": "required",
+    "violationEffect": "Bipartite layouts and algorithms will produce incorrect results"
+  },
+  {
+    "id": "constraint-directed-edges",
+    "name": "Consistent Edge Direction",
+    "description": "All edges should be directed consistently (all directed or all undirected).",
+    "constraintType": "semantic",
+    "rule": "Edge directionality must be consistent across the graph",
+    "severity": "recommended",
+    "violationEffect": "Directional layouts may misinterpret edge semantics"
+  }
+]

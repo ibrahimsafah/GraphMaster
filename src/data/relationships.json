@@ -1,0 +1,142 @@
+{
+  "domainPatterns": [
+    { "sourceId": "domain-itsm", "targetId": "pattern-hierarchical-compound", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-itsm", "targetId": "pattern-dag", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-itsm", "targetId": "pattern-tree", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-knowledge-graphs", "targetId": "pattern-semantic", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-knowledge-graphs", "targetId": "pattern-mesh", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-systems-biology", "targetId": "pattern-mesh", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-systems-biology", "targetId": "pattern-cyclic", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-social-networks", "targetId": "pattern-mesh", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-social-networks", "targetId": "pattern-star", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-infrastructure", "targetId": "pattern-hierarchical-compound", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-infrastructure", "targetId": "pattern-layered", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-logistics", "targetId": "pattern-geographic", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-logistics", "targetId": "pattern-chain", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-workflows", "targetId": "pattern-dag", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-workflows", "targetId": "pattern-chain", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-recommendations", "targetId": "pattern-bipartite", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-recommendations", "targetId": "pattern-semantic", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-cybersecurity", "targetId": "pattern-dag", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-cybersecurity", "targetId": "pattern-layered", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-genealogy", "targetId": "pattern-dag", "type": "HAS_PATTERN" },
+    { "sourceId": "domain-genealogy", "targetId": "pattern-temporal", "type": "HAS_PATTERN" }
+  ],
+  
+  "domainTasks": [
+    { "sourceId": "domain-itsm", "targetId": "task-root-cause", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-itsm", "targetId": "task-impact-analysis", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-itsm", "targetId": "task-dependency-discovery", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-knowledge-graphs", "targetId": "task-path-finding", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-knowledge-graphs", "targetId": "task-similarity-finding", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-knowledge-graphs", "targetId": "task-cluster-detection", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-systems-biology", "targetId": "task-cluster-detection", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-systems-biology", "targetId": "task-path-finding", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-social-networks", "targetId": "task-influence-mapping", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-social-networks", "targetId": "task-cluster-detection", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-infrastructure", "targetId": "task-hierarchy-navigation", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-infrastructure", "targetId": "task-impact-analysis", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-logistics", "targetId": "task-path-finding", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-logistics", "targetId": "task-bottleneck-identification", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-workflows", "targetId": "task-workflow-tracing", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-workflows", "targetId": "task-bottleneck-identification", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-recommendations", "targetId": "task-similarity-finding", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-cybersecurity", "targetId": "task-root-cause", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-cybersecurity", "targetId": "task-reachability", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-genealogy", "targetId": "task-provenance-tracking", "type": "REQUIRES_TASK" },
+    { "sourceId": "domain-genealogy", "targetId": "task-hierarchy-navigation", "type": "REQUIRES_TASK" }
+  ],
+  
+  "layoutSupportsTasks": [
+    { "sourceId": "layout-dagre", "targetId": "task-workflow-tracing", "type": "SUPPORTS_TASK", "properties": { "strength": "strong" } },
+    { "sourceId": "layout-dagre", "targetId": "task-root-cause", "type": "SUPPORTS_TASK", "properties": { "strength": "strong" } },
+    { "sourceId": "layout-dagre", "targetId": "task-dependency-discovery", "type": "SUPPORTS_TASK", "properties": { "strength": "strong" } },
+    { "sourceId": "layout-klay", "targetId": "task-workflow-tracing", "type": "SUPPORTS_TASK", "properties": { "strength": "strong" } },
+    { "sourceId": "layout-klay", "targetId": "task-compliance-checking", "type": "SUPPORTS_TASK", "properties": { "strength": "strong" } },
+    { "sourceId": "layout-breadth-first", "targetId": "task-reachability", "type": "SUPPORTS_TASK", "properties": { "strength": "strong" } },
+    { "sourceId": "layout-breadth-first", "targetId": "task-impact-analysis", "type": "SUPPORTS_TASK", "properties": { "strength": "strong" } },
+    { "sourceId": "layout-concentric", "targetId": "task-influence-mapping", "type": "SUPPORTS_TASK", "properties": { "strength": "strong" } },
+    { "sourceId": "layout-concentric", "targetId": "task-bottleneck-identification", "type": "SUPPORTS_TASK", "properties": { "strength": "moderate" } },
+    { "sourceId": "layout-cose", "targetId": "task-cluster-detection", "type": "SUPPORTS_TASK", "properties": { "strength": "strong" } },
+    { "sourceId": "layout-fcose", "targetId": "task-cluster-detection", "type": "SUPPORTS_TASK", "properties": { "strength": "strong" } },
+    { "sourceId": "layout-cose", "targetId": "task-hierarchy-navigation", "type": "SUPPORTS_TASK", "properties": { "strength": "moderate" } },
+    { "sourceId": "layout-compound", "targetId": "task-hierarchy-navigation", "type": "SUPPORTS_TASK", "properties": { "strength": "strong" } },
+    { "sourceId": "layout-cola", "targetId": "task-comparison", "type": "SUPPORTS_TASK", "properties": { "strength": "moderate" } },
+    { "sourceId": "layout-grid", "targetId": "task-comparison", "type": "SUPPORTS_TASK", "properties": { "strength": "strong" } },
+    { "sourceId": "layout-circle", "targetId": "task-anomaly-detection", "type": "SUPPORTS_TASK", "properties": { "strength": "moderate" } }
+  ],
+  
+  "layoutObscuresTasks": [
+    { "sourceId": "layout-random", "targetId": "task-cluster-detection", "type": "OBSCURES_TASK", "properties": { "reason": "No spatial meaning encoded" } },
+    { "sourceId": "layout-random", "targetId": "task-hierarchy-navigation", "type": "OBSCURES_TASK", "properties": { "reason": "Position is meaningless" } },
+    { "sourceId": "layout-circle", "targetId": "task-hierarchy-navigation", "type": "OBSCURES_TASK", "properties": { "reason": "No hierarchy encoding" } },
+    { "sourceId": "layout-grid", "targetId": "task-cluster-detection", "type": "OBSCURES_TASK", "properties": { "reason": "Clusters not visually grouped" } },
+    { "sourceId": "layout-cose", "targetId": "task-workflow-tracing", "type": "OBSCURES_TASK", "properties": { "reason": "Direction not emphasized" } },
+    { "sourceId": "layout-concentric", "targetId": "task-workflow-tracing", "type": "OBSCURES_TASK", "properties": { "reason": "Flow direction unclear" } }
+  ],
+  
+  "layoutWorksWithPatterns": [
+    { "sourceId": "layout-dagre", "targetId": "pattern-dag", "type": "WORKS_WITH" },
+    { "sourceId": "layout-dagre", "targetId": "pattern-tree", "type": "WORKS_WITH" },
+    { "sourceId": "layout-dagre", "targetId": "pattern-layered", "type": "WORKS_WITH" },
+    { "sourceId": "layout-klay", "targetId": "pattern-dag", "type": "WORKS_WITH" },
+    { "sourceId": "layout-klay", "targetId": "pattern-layered", "type": "WORKS_WITH" },
+    { "sourceId": "layout-breadth-first", "targetId": "pattern-tree", "type": "WORKS_WITH" },
+    { "sourceId": "layout-breadth-first", "targetId": "pattern-dag", "type": "WORKS_WITH" },
+    { "sourceId": "layout-cose", "targetId": "pattern-mesh", "type": "WORKS_WITH" },
+    { "sourceId": "layout-cose", "targetId": "pattern-hierarchical-compound", "type": "WORKS_WITH" },
+    { "sourceId": "layout-fcose", "targetId": "pattern-mesh", "type": "WORKS_WITH" },
+    { "sourceId": "layout-fcose", "targetId": "pattern-hierarchical-compound", "type": "WORKS_WITH" },
+    { "sourceId": "layout-concentric", "targetId": "pattern-star", "type": "WORKS_WITH" },
+    { "sourceId": "layout-compound", "targetId": "pattern-hierarchical-compound", "type": "WORKS_WITH" },
+    { "sourceId": "layout-cola", "targetId": "pattern-semantic", "type": "WORKS_WITH" }
+  ],
+  
+  "layoutIncompatibleWithPatterns": [
+    { "sourceId": "layout-dagre", "targetId": "pattern-cyclic", "type": "INCOMPATIBLE_WITH" },
+    { "sourceId": "layout-dagre", "targetId": "pattern-mesh", "type": "INCOMPATIBLE_WITH" },
+    { "sourceId": "layout-klay", "targetId": "pattern-cyclic", "type": "INCOMPATIBLE_WITH" },
+    { "sourceId": "layout-breadth-first", "targetId": "pattern-cyclic", "type": "INCOMPATIBLE_WITH" },
+    { "sourceId": "layout-breadth-first", "targetId": "pattern-mesh", "type": "INCOMPATIBLE_WITH" }
+  ],
+  
+  "layoutRequiresConstraints": [
+    { "sourceId": "layout-dagre", "targetId": "constraint-acyclic", "type": "REQUIRES_CONSTRAINT" },
+    { "sourceId": "layout-klay", "targetId": "constraint-acyclic", "type": "REQUIRES_CONSTRAINT" },
+    { "sourceId": "layout-breadth-first", "targetId": "constraint-single-root", "type": "REQUIRES_CONSTRAINT" },
+    { "sourceId": "layout-breadth-first", "targetId": "constraint-connected", "type": "REQUIRES_CONSTRAINT" },
+    { "sourceId": "layout-compound", "targetId": "constraint-compound-nesting", "type": "REQUIRES_CONSTRAINT" },
+    { "sourceId": "layout-cose", "targetId": "constraint-compound-nesting", "type": "REQUIRES_CONSTRAINT" }
+  ],
+  
+  "patternHasConstraints": [
+    { "sourceId": "pattern-dag", "targetId": "constraint-acyclic", "type": "HAS_CONSTRAINT" },
+    { "sourceId": "pattern-tree", "targetId": "constraint-acyclic", "type": "HAS_CONSTRAINT" },
+    { "sourceId": "pattern-tree", "targetId": "constraint-single-root", "type": "HAS_CONSTRAINT" },
+    { "sourceId": "pattern-tree", "targetId": "constraint-hierarchy", "type": "HAS_CONSTRAINT" },
+    { "sourceId": "pattern-hierarchical-compound", "targetId": "constraint-compound-nesting", "type": "HAS_CONSTRAINT" },
+    { "sourceId": "pattern-bipartite", "targetId": "constraint-bipartite-structure", "type": "HAS_CONSTRAINT" },
+    { "sourceId": "pattern-layered", "targetId": "constraint-hierarchy", "type": "HAS_CONSTRAINT" }
+  ],
+  
+  "failureModeViolatesConstraint": [
+    { "sourceId": "failure-hierarchy-broken", "targetId": "constraint-acyclic", "type": "VIOLATES_CONSTRAINT" },
+    { "sourceId": "failure-hierarchy-broken", "targetId": "constraint-single-root", "type": "VIOLATES_CONSTRAINT" },
+    { "sourceId": "failure-compound-overlap", "targetId": "constraint-compound-nesting", "type": "VIOLATES_CONSTRAINT" },
+    { "sourceId": "failure-hairball", "targetId": "constraint-edge-density", "type": "VIOLATES_CONSTRAINT" },
+    { "sourceId": "failure-layout-timeout", "targetId": "constraint-max-nodes", "type": "VIOLATES_CONSTRAINT" },
+    { "sourceId": "failure-occlusion", "targetId": "constraint-max-nodes", "type": "VIOLATES_CONSTRAINT" },
+    { "sourceId": "failure-label-collision", "targetId": "constraint-max-nodes", "type": "VIOLATES_CONSTRAINT" }
+  ],
+  
+  "layoutCanCauseFailure": [
+    { "sourceId": "layout-cose", "targetId": "failure-layout-timeout", "type": "CAN_CAUSE" },
+    { "sourceId": "layout-fcose", "targetId": "failure-layout-timeout", "type": "CAN_CAUSE" },
+    { "sourceId": "layout-dagre", "targetId": "failure-hierarchy-broken", "type": "CAN_CAUSE" },
+    { "sourceId": "layout-klay", "targetId": "failure-hierarchy-broken", "type": "CAN_CAUSE" },
+    { "sourceId": "layout-cose", "targetId": "failure-false-clusters", "type": "CAN_CAUSE" },
+    { "sourceId": "layout-random", "targetId": "failure-meaningless-layout", "type": "CAN_CAUSE" },
+    { "sourceId": "layout-circle", "targetId": "failure-direction-lost", "type": "CAN_CAUSE" },
+    { "sourceId": "layout-compound", "targetId": "failure-compound-overlap", "type": "CAN_CAUSE" }
+  ]
+}

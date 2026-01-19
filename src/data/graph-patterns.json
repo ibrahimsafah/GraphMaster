@@ -1,0 +1,182 @@
+[
+  {
+    "id": "pattern-tree",
+    "name": "Tree",
+    "description": "A connected acyclic graph with a single root where each node has at most one parent.",
+    "topology": "tree",
+    "directed": true,
+    "compound": false,
+    "density": "sparse",
+    "realWorldExamples": [
+      "File system directories",
+      "Organizational hierarchies",
+      "Decision trees",
+      "XML/JSON document structures"
+    ]
+  },
+  {
+    "id": "pattern-dag",
+    "name": "Directed Acyclic Graph (DAG)",
+    "description": "A directed graph with no cycles. Nodes can have multiple parents, unlike trees.",
+    "topology": "dag",
+    "directed": true,
+    "compound": false,
+    "density": "moderate",
+    "realWorldExamples": [
+      "Git commit history",
+      "Task dependencies",
+      "Build systems",
+      "Course prerequisites"
+    ]
+  },
+  {
+    "id": "pattern-cyclic",
+    "name": "Cyclic Graph",
+    "description": "A graph containing at least one cycle where you can return to a starting node by following edges.",
+    "topology": "cyclic",
+    "directed": true,
+    "compound": false,
+    "density": "moderate",
+    "realWorldExamples": [
+      "State machines",
+      "Feedback loops",
+      "Circular dependencies",
+      "Workflow loops"
+    ]
+  },
+  {
+    "id": "pattern-hierarchical-compound",
+    "name": "Hierarchical Compound Graph",
+    "description": "A graph where nodes contain other nodes, creating nested levels of abstraction.",
+    "topology": "hierarchical",
+    "directed": true,
+    "compound": true,
+    "density": "moderate",
+    "realWorldExamples": [
+      "Software modules and packages",
+      "Cloud infrastructure zones",
+      "Biological cellular structures",
+      "Organizational departments"
+    ]
+  },
+  {
+    "id": "pattern-bipartite",
+    "name": "Bipartite Graph",
+    "description": "A graph where nodes can be divided into two disjoint sets, with edges only between sets.",
+    "topology": "bipartite",
+    "directed": false,
+    "compound": false,
+    "density": "moderate",
+    "realWorldExamples": [
+      "User-item relationships",
+      "Author-paper networks",
+      "Employee-project assignments",
+      "Student-course enrollments"
+    ]
+  },
+  {
+    "id": "pattern-star",
+    "name": "Star Graph",
+    "description": "A graph with one central hub connected to all other nodes, which have no connections among themselves.",
+    "topology": "star",
+    "directed": false,
+    "compound": false,
+    "density": "sparse",
+    "realWorldExamples": [
+      "Hub-spoke networks",
+      "Central server architectures",
+      "Broadcast systems",
+      "Manager-direct reports"
+    ]
+  },
+  {
+    "id": "pattern-chain",
+    "name": "Chain / Linear Graph",
+    "description": "A graph where nodes form a single path with no branching.",
+    "topology": "chain",
+    "directed": true,
+    "compound": false,
+    "density": "sparse",
+    "realWorldExamples": [
+      "Process pipelines",
+      "Sequential workflows",
+      "Linked lists",
+      "Assembly lines"
+    ]
+  },
+  {
+    "id": "pattern-mesh",
+    "name": "Mesh Network",
+    "description": "A densely connected graph where many nodes connect to many other nodes.",
+    "topology": "mesh",
+    "directed": false,
+    "compound": false,
+    "density": "dense",
+    "realWorldExamples": [
+      "Social networks",
+      "Protein interaction networks",
+      "Peer-to-peer networks",
+      "Neural networks"
+    ]
+  },
+  {
+    "id": "pattern-layered",
+    "name": "Layered Graph",
+    "description": "A graph organized into distinct layers where edges primarily connect adjacent layers.",
+    "topology": "dag",
+    "directed": true,
+    "compound": false,
+    "density": "moderate",
+    "realWorldExamples": [
+      "Neural network architectures",
+      "Protocol stacks",
+      "N-tier applications",
+      "Supply chain tiers"
+    ]
+  },
+  {
+    "id": "pattern-geographic",
+    "name": "Geographic Network",
+    "description": "A graph constrained by physical space where node positions have real-world meaning.",
+    "topology": "mesh",
+    "directed": false,
+    "compound": false,
+    "density": "moderate",
+    "realWorldExamples": [
+      "Transportation networks",
+      "Power grids",
+      "Internet backbone",
+      "Water distribution"
+    ]
+  },
+  {
+    "id": "pattern-semantic",
+    "name": "Semantic Network",
+    "description": "A graph representing concepts and their semantic relationships (is-a, part-of, related-to).",
+    "topology": "mesh",
+    "directed": true,
+    "compound": false,
+    "density": "moderate",
+    "realWorldExamples": [
+      "Ontologies",
+      "Thesauri",
+      "Knowledge bases",
+      "Concept maps"
+    ]
+  },
+  {
+    "id": "pattern-temporal",
+    "name": "Temporal Graph",
+    "description": "A graph where edges or nodes have temporal attributes showing when relationships exist.",
+    "topology": "dag",
+    "directed": true,
+    "compound": false,
+    "density": "moderate",
+    "realWorldExamples": [
+      "Event sequences",
+      "Communication logs",
+      "Transaction histories",
+      "Version histories"
+    ]
+  }
+]

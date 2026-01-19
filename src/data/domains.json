@@ -1,0 +1,142 @@
+[
+  {
+    "id": "domain-itsm",
+    "name": "IT Service Management",
+    "slug": "itsm",
+    "description": "Enterprise IT operations including incident management, change management, configuration management, and service delivery.",
+    "category": "enterprise",
+    "useCases": [
+      "Incident root-cause analysis",
+      "Change impact assessment",
+      "CMDB visualization",
+      "Service dependency mapping",
+      "SLA monitoring"
+    ]
+  },
+  {
+    "id": "domain-knowledge-graphs",
+    "name": "Knowledge Graphs",
+    "slug": "knowledge-graphs",
+    "description": "Semantic networks representing entities, concepts, and their relationships. Foundation for AI reasoning and knowledge management.",
+    "category": "enterprise",
+    "useCases": [
+      "Entity resolution",
+      "Semantic search",
+      "Recommendation systems",
+      "Question answering",
+      "Ontology management"
+    ]
+  },
+  {
+    "id": "domain-systems-biology",
+    "name": "Systems Biology",
+    "slug": "systems-biology",
+    "description": "Biological interaction networks including protein interactions, gene regulatory networks, and metabolic pathways.",
+    "category": "scientific",
+    "useCases": [
+      "Pathway analysis",
+      "Drug target identification",
+      "Gene regulatory networks",
+      "Protein-protein interactions",
+      "Metabolic modeling"
+    ]
+  },
+  {
+    "id": "domain-social-networks",
+    "name": "Social Networks",
+    "slug": "social-networks",
+    "description": "Networks of people, organizations, and their relationships. Includes influence analysis and community detection.",
+    "category": "social",
+    "useCases": [
+      "Influence analysis",
+      "Community detection",
+      "Information diffusion",
+      "Network centrality",
+      "Trust propagation"
+    ]
+  },
+  {
+    "id": "domain-infrastructure",
+    "name": "Infrastructure & Architecture",
+    "slug": "infrastructure",
+    "description": "Physical and logical system architectures including cloud infrastructure, network topology, and software architecture.",
+    "category": "infrastructure",
+    "useCases": [
+      "Network topology visualization",
+      "Cloud architecture diagrams",
+      "Microservices mapping",
+      "Data flow analysis",
+      "Security zone modeling"
+    ]
+  },
+  {
+    "id": "domain-logistics",
+    "name": "Logistics & Transportation",
+    "slug": "logistics",
+    "description": "Transportation networks, supply chains, and routing systems constrained by physical geography.",
+    "category": "infrastructure",
+    "useCases": [
+      "Route optimization",
+      "Supply chain visibility",
+      "Warehouse layout",
+      "Fleet management",
+      "Last-mile delivery"
+    ]
+  },
+  {
+    "id": "domain-workflows",
+    "name": "Workflows & Processes",
+    "slug": "workflows",
+    "description": "Business processes, CI/CD pipelines, and decision trees. Emphasizes sequential flow and state transitions.",
+    "category": "enterprise",
+    "useCases": [
+      "Business process modeling",
+      "CI/CD pipeline visualization",
+      "Decision tree analysis",
+      "State machine design",
+      "Approval workflows"
+    ]
+  },
+  {
+    "id": "domain-recommendations",
+    "name": "Recommendation Systems",
+    "slug": "recommendations",
+    "description": "Compatibility and preference networks connecting users, items, and attributes for personalization.",
+    "category": "enterprise",
+    "useCases": [
+      "Product recommendations",
+      "Content personalization",
+      "Collaborative filtering",
+      "Similarity analysis",
+      "Preference modeling"
+    ]
+  },
+  {
+    "id": "domain-cybersecurity",
+    "name": "Cybersecurity",
+    "slug": "cybersecurity",
+    "description": "Attack graphs, threat models, and access control networks for security analysis.",
+    "category": "infrastructure",
+    "useCases": [
+      "Attack path analysis",
+      "Threat modeling",
+      "Access control visualization",
+      "Vulnerability mapping",
+      "Incident forensics"
+    ]
+  },
+  {
+    "id": "domain-genealogy",
+    "name": "Genealogy & Family History",
+    "slug": "genealogy",
+    "description": "Family trees and ancestral relationships with temporal and geographic dimensions.",
+    "category": "social",
+    "useCases": [
+      "Family tree visualization",
+      "Ancestral lineage tracing",
+      "DNA match networks",
+      "Migration pattern analysis",
+      "Historical relationship mapping"
+    ]
+  }
+]

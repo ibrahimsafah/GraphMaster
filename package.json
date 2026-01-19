@@ -1,0 +1,39 @@
+{
+  "name": "graphmaster",
+  "version": "1.0.0",
+  "description": "A reference platform mapping data domains to graph models, reasoning tasks, and recommended layouts",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "build": "tsc",
+    "ingest": "ts-node src/scripts/ingest.ts",
+    "queries": "ts-node src/scripts/queries.ts",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "graph",
+    "neo4j",
+    "visualization",
+    "cytoscape",
+    "knowledge-graph",
+    "graph-theory",
+    "layout-algorithms"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@types/node": "^25.0.9",
+    "dotenv": "^17.2.3",
+    "neo4j-driver": "^6.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3",
+    "zod": "^4.3.5"
+  }
+}

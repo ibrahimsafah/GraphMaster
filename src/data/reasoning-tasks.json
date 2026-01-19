@@ -1,0 +1,137 @@
+[
+  {
+    "id": "task-root-cause",
+    "name": "Root Cause Analysis",
+    "description": "Trace from an observed symptom back through dependencies to identify the originating cause.",
+    "coreQuestion": "What is the underlying cause of this observed issue?",
+    "verbs": ["trace", "analyze", "diagnose", "identify"],
+    "outputType": "path",
+    "complexity": "high"
+  },
+  {
+    "id": "task-impact-analysis",
+    "name": "Impact Analysis",
+    "description": "Determine what downstream entities will be affected by a change or failure.",
+    "coreQuestion": "What will be affected if this changes or fails?",
+    "verbs": ["assess", "predict", "trace", "evaluate"],
+    "outputType": "subgraph",
+    "complexity": "medium"
+  },
+  {
+    "id": "task-influence-mapping",
+    "name": "Influence Mapping",
+    "description": "Identify which entities have the most influence or centrality in the network.",
+    "coreQuestion": "Who or what has the most influence?",
+    "verbs": ["rank", "identify", "measure", "compare"],
+    "outputType": "ranking",
+    "complexity": "medium"
+  },
+  {
+    "id": "task-dependency-discovery",
+    "name": "Dependency Discovery",
+    "description": "Find all direct and transitive dependencies of an entity.",
+    "coreQuestion": "What does this depend on, directly and indirectly?",
+    "verbs": ["discover", "trace", "map", "enumerate"],
+    "outputType": "subgraph",
+    "complexity": "medium"
+  },
+  {
+    "id": "task-cluster-detection",
+    "name": "Cluster Detection",
+    "description": "Identify natural groupings or communities within the network.",
+    "coreQuestion": "What natural groups exist in this network?",
+    "verbs": ["discover", "group", "cluster", "segment"],
+    "outputType": "cluster",
+    "complexity": "medium"
+  },
+  {
+    "id": "task-path-finding",
+    "name": "Path Finding",
+    "description": "Find the shortest or most relevant path between two entities.",
+    "coreQuestion": "How are these two things connected?",
+    "verbs": ["find", "trace", "navigate", "connect"],
+    "outputType": "path",
+    "complexity": "low"
+  },
+  {
+    "id": "task-anomaly-detection",
+    "name": "Anomaly Detection",
+    "description": "Identify entities or relationships that deviate from expected patterns.",
+    "coreQuestion": "What doesn't fit the expected pattern?",
+    "verbs": ["detect", "identify", "flag", "highlight"],
+    "outputType": "subgraph",
+    "complexity": "high"
+  },
+  {
+    "id": "task-workflow-tracing",
+    "name": "Workflow Tracing",
+    "description": "Follow a process from start to finish, understanding each step and decision point.",
+    "coreQuestion": "What are the steps in this process?",
+    "verbs": ["trace", "follow", "walk", "step-through"],
+    "outputType": "path",
+    "complexity": "low"
+  },
+  {
+    "id": "task-comparison",
+    "name": "Comparison & Diff",
+    "description": "Compare two versions or states of a graph to identify differences.",
+    "coreQuestion": "What changed between these two states?",
+    "verbs": ["compare", "diff", "contrast", "identify"],
+    "outputType": "subgraph",
+    "complexity": "medium"
+  },
+  {
+    "id": "task-hierarchy-navigation",
+    "name": "Hierarchy Navigation",
+    "description": "Navigate up and down containment or organizational hierarchies.",
+    "coreQuestion": "What contains this, and what does it contain?",
+    "verbs": ["navigate", "drill-down", "roll-up", "expand"],
+    "outputType": "subgraph",
+    "complexity": "low"
+  },
+  {
+    "id": "task-reachability",
+    "name": "Reachability Analysis",
+    "description": "Determine what can be reached from a starting point within a given number of hops.",
+    "coreQuestion": "What can I reach from here?",
+    "verbs": ["reach", "explore", "expand", "traverse"],
+    "outputType": "subgraph",
+    "complexity": "low"
+  },
+  {
+    "id": "task-bottleneck-identification",
+    "name": "Bottleneck Identification",
+    "description": "Find nodes that are critical chokepoints where flow concentrates.",
+    "coreQuestion": "Where are the critical chokepoints?",
+    "verbs": ["identify", "locate", "analyze", "measure"],
+    "outputType": "ranking",
+    "complexity": "medium"
+  },
+  {
+    "id": "task-similarity-finding",
+    "name": "Similarity Finding",
+    "description": "Find entities similar to a given entity based on graph structure or attributes.",
+    "coreQuestion": "What is similar to this?",
+    "verbs": ["find", "match", "compare", "recommend"],
+    "outputType": "ranking",
+    "complexity": "medium"
+  },
+  {
+    "id": "task-provenance-tracking",
+    "name": "Provenance Tracking",
+    "description": "Trace the origin and transformation history of data or artifacts.",
+    "coreQuestion": "Where did this come from and how was it transformed?",
+    "verbs": ["trace", "track", "audit", "verify"],
+    "outputType": "path",
+    "complexity": "medium"
+  },
+  {
+    "id": "task-compliance-checking",
+    "name": "Compliance Checking",
+    "description": "Verify that relationships and structures conform to defined rules or policies.",
+    "coreQuestion": "Does this comply with the rules?",
+    "verbs": ["check", "verify", "validate", "audit"],
+    "outputType": "explanation",
+    "complexity": "high"
+  }
+]

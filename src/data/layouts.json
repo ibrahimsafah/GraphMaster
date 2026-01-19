@@ -1,0 +1,188 @@
+[
+  {
+    "id": "layout-simple",
+    "name": "Simple Graph",
+    "description": "A basic node-edge network with no hierarchy, constraints, or special behavior. Establishes raw connectivity.",
+    "family": "geometric",
+    "supportsCompound": false,
+    "supportsDirected": true,
+    "cognitiveAffordance": "Immediately see who is connected to whom without distraction",
+    "cytoscapeName": "preset"
+  },
+  {
+    "id": "layout-compound",
+    "name": "Compound Nodes",
+    "description": "Nodes may contain other nodes (hierarchical containment). Represents part-whole relationships inside a graph.",
+    "family": "hierarchical",
+    "supportsCompound": true,
+    "supportsDirected": true,
+    "cognitiveAffordance": "Understand system boundaries and nested structure at a glance",
+    "cytoscapeName": "cose-bilkent"
+  },
+  {
+    "id": "layout-breadth-first",
+    "name": "Breadth-First Layout",
+    "description": "Nodes arranged by distance (hops) from a starting node. Visualizes levels of separation.",
+    "family": "hierarchical",
+    "supportsCompound": false,
+    "supportsDirected": true,
+    "cognitiveAffordance": "Instantly understand what is closest, what is downstream, and what spreads next",
+    "scaleRange": {
+      "minNodes": 1,
+      "maxNodes": 500
+    },
+    "cytoscapeName": "breadthfirst"
+  },
+  {
+    "id": "layout-concentric",
+    "name": "Concentric Layout",
+    "description": "Nodes arranged in rings around a center based on importance or a metric. Encodes importance via distance from center.",
+    "family": "geometric",
+    "supportsCompound": false,
+    "supportsDirected": true,
+    "cognitiveAffordance": "Immediately recognize core vs peripheral entities",
+    "cytoscapeName": "concentric"
+  },
+  {
+    "id": "layout-grid",
+    "name": "Grid Layout",
+    "description": "Nodes placed in an evenly spaced grid. Removes layout bias.",
+    "family": "geometric",
+    "supportsCompound": false,
+    "supportsDirected": true,
+    "cognitiveAffordance": "Focus on node attributes, not topology",
+    "cytoscapeName": "grid"
+  },
+  {
+    "id": "layout-circle",
+    "name": "Circle Layout",
+    "description": "Nodes placed evenly around a circle. Neutral, order-agnostic visualization.",
+    "family": "geometric",
+    "supportsCompound": false,
+    "supportsDirected": true,
+    "cognitiveAffordance": "Avoid implying hierarchy where none exists",
+    "cytoscapeName": "circle"
+  },
+  {
+    "id": "layout-random",
+    "name": "Random Layout",
+    "description": "Nodes placed arbitrarily. Baseline or reset state for testing.",
+    "family": "geometric",
+    "supportsCompound": false,
+    "supportsDirected": true,
+    "cognitiveAffordance": "Verify that relationships, not layout, drive meaning",
+    "cytoscapeName": "random"
+  },
+  {
+    "id": "layout-cose",
+    "name": "CoSE (Compound Spring Embedder)",
+    "description": "A physics-based layout that respects compound hierarchy. Automatically reveals natural clusters.",
+    "family": "force-directed",
+    "supportsCompound": true,
+    "supportsDirected": true,
+    "cognitiveAffordance": "Discover structure you didn't explicitly define",
+    "scaleRange": {
+      "minNodes": 10,
+      "maxNodes": 1000
+    },
+    "cytoscapeName": "cose"
+  },
+  {
+    "id": "layout-fcose",
+    "name": "fCoSE (Fast Compound Spring Embedder)",
+    "description": "Optimized version of CoSE with better performance for larger graphs. Preserves compound hierarchy with physics simulation.",
+    "family": "force-directed",
+    "supportsCompound": true,
+    "supportsDirected": true,
+    "cognitiveAffordance": "Discover structure at scale without predefinition",
+    "scaleRange": {
+      "minNodes": 10,
+      "maxNodes": 5000
+    },
+    "cytoscapeName": "fcose"
+  },
+  {
+    "id": "layout-cola",
+    "name": "COLA (Constraint-Based Layout)",
+    "description": "A force-directed layout with explicit constraints. Balances freedom with control.",
+    "family": "constrained",
+    "supportsCompound": false,
+    "supportsDirected": true,
+    "cognitiveAffordance": "Prevent misleading proximity while preserving organic layout",
+    "cytoscapeName": "cola"
+  },
+  {
+    "id": "layout-dagre",
+    "name": "Dagre",
+    "description": "A directed, layered layout optimized for flow. Clarifies direction, order, and dependency.",
+    "family": "hierarchical",
+    "supportsCompound": false,
+    "supportsDirected": true,
+    "cognitiveAffordance": "Trace cause → effect without explanation",
+    "scaleRange": {
+      "minNodes": 2,
+      "maxNodes": 500
+    },
+    "cytoscapeName": "dagre"
+  },
+  {
+    "id": "layout-klay",
+    "name": "Klay",
+    "description": "A formal, orthogonal, engineering-grade layout engine. Maximum readability and diagram correctness.",
+    "family": "hierarchical",
+    "supportsCompound": true,
+    "supportsDirected": true,
+    "cognitiveAffordance": "The graph feels authoritative and precise",
+    "cytoscapeName": "klay"
+  },
+  {
+    "id": "layout-elk",
+    "name": "ELK (Eclipse Layout Kernel)",
+    "description": "Successor to Klay with more layout algorithms. Enterprise-grade layout for complex diagrams.",
+    "family": "hierarchical",
+    "supportsCompound": true,
+    "supportsDirected": true,
+    "cognitiveAffordance": "Present complex systems to executives or auditors with clarity",
+    "cytoscapeName": "elk"
+  },
+  {
+    "id": "layout-avsdf",
+    "name": "AVSDF (Adjacent Vertex with Smallest Degree First)",
+    "description": "Circular layout that minimizes edge crossings by ordering nodes intelligently.",
+    "family": "geometric",
+    "supportsCompound": false,
+    "supportsDirected": true,
+    "cognitiveAffordance": "See relationships clearly in circular arrangement",
+    "cytoscapeName": "avsdf"
+  },
+  {
+    "id": "layout-spread",
+    "name": "Spread Layout",
+    "description": "Force-directed layout that spreads nodes to use available space evenly.",
+    "family": "force-directed",
+    "supportsCompound": false,
+    "supportsDirected": true,
+    "cognitiveAffordance": "Maximize use of canvas space for clarity",
+    "cytoscapeName": "spread"
+  },
+  {
+    "id": "layout-euler",
+    "name": "Euler Layout",
+    "description": "Physics simulation with customizable forces. Good for organic, natural-feeling layouts.",
+    "family": "force-directed",
+    "supportsCompound": false,
+    "supportsDirected": true,
+    "cognitiveAffordance": "See natural clustering emerge from physics",
+    "cytoscapeName": "euler"
+  },
+  {
+    "id": "layout-cise",
+    "name": "CiSE (Circular Spring Embedder)",
+    "description": "Groups nodes into circles based on clustering, then positions circles using force-directed layout.",
+    "family": "constrained",
+    "supportsCompound": false,
+    "supportsDirected": true,
+    "cognitiveAffordance": "See clusters as visual units while understanding inter-cluster relationships",
+    "cytoscapeName": "cise"
+  }
+]

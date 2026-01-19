@@ -1,0 +1,142 @@
+[
+  {
+    "id": "failure-hairball",
+    "name": "Hairball Effect",
+    "description": "Graph becomes an incomprehensible tangle of overlapping edges.",
+    "symptom": "Dense mass of crossing edges obscures all structure",
+    "causeCategory": "scale-exceeded",
+    "cognitiveImpact": "Users cannot identify any patterns or relationships",
+    "mitigations": [
+      "Reduce visible nodes via filtering",
+      "Use edge bundling",
+      "Switch to hierarchical layout",
+      "Apply clustering first"
+    ]
+  },
+  {
+    "id": "failure-layout-timeout",
+    "name": "Layout Timeout",
+    "description": "Layout algorithm takes too long or never completes.",
+    "symptom": "UI freezes or layout never stabilizes",
+    "causeCategory": "scale-exceeded",
+    "cognitiveImpact": "Users cannot proceed with analysis",
+    "mitigations": [
+      "Reduce node count",
+      "Use faster layout algorithm",
+      "Apply progressive/incremental layout",
+      "Pre-compute layout server-side"
+    ]
+  },
+  {
+    "id": "failure-hierarchy-broken",
+    "name": "Broken Hierarchy",
+    "description": "Hierarchical layout fails due to cycles or multiple roots.",
+    "symptom": "Nodes appear in wrong layers or layout fails entirely",
+    "causeCategory": "topology-violation",
+    "cognitiveImpact": "Users misunderstand dependency direction and order",
+    "mitigations": [
+      "Remove cycles from data",
+      "Add virtual root node",
+      "Switch to force-directed layout",
+      "Pre-process to extract DAG"
+    ]
+  },
+  {
+    "id": "failure-false-clusters",
+    "name": "False Clustering",
+    "description": "Force-directed layout creates visual proximity that implies false relationships.",
+    "symptom": "Unrelated nodes appear grouped together",
+    "causeCategory": "layout-mismatch",
+    "cognitiveImpact": "Users infer relationships that don't exist",
+    "mitigations": [
+      "Add explicit constraints",
+      "Use COLA with alignment rules",
+      "Apply actual clustering algorithm first",
+      "Use grid layout for comparison"
+    ]
+  },
+  {
+    "id": "failure-direction-lost",
+    "name": "Lost Directionality",
+    "description": "Layout doesn't clearly convey edge direction.",
+    "symptom": "Users cannot tell which direction edges flow",
+    "causeCategory": "layout-mismatch",
+    "cognitiveImpact": "Causal reasoning becomes impossible",
+    "mitigations": [
+      "Switch to Dagre or Klay",
+      "Add prominent arrowheads",
+      "Use consistent top-to-bottom flow",
+      "Color-code edge direction"
+    ]
+  },
+  {
+    "id": "failure-occlusion",
+    "name": "Node Occlusion",
+    "description": "Nodes overlap, hiding content and preventing interaction.",
+    "symptom": "Nodes are stacked on top of each other",
+    "causeCategory": "scale-exceeded",
+    "cognitiveImpact": "Users cannot see or click on hidden nodes",
+    "mitigations": [
+      "Increase layout spacing",
+      "Use collision avoidance",
+      "Apply expand/collapse for compound nodes",
+      "Use semantic zoom"
+    ]
+  },
+  {
+    "id": "failure-lost-context",
+    "name": "Lost Context",
+    "description": "User drills down and loses track of position in overall graph.",
+    "symptom": "Users cannot navigate back or understand current location",
+    "causeCategory": "cognitive-overload",
+    "cognitiveImpact": "Disorientation prevents effective analysis",
+    "mitigations": [
+      "Add navigation minimap",
+      "Show breadcrumb trail",
+      "Use animated transitions",
+      "Maintain expand/collapse state"
+    ]
+  },
+  {
+    "id": "failure-meaningless-layout",
+    "name": "Meaningless Layout",
+    "description": "Layout doesn't encode any meaningful information about the data.",
+    "symptom": "Node positions seem arbitrary and random",
+    "causeCategory": "layout-mismatch",
+    "cognitiveImpact": "Users cannot derive insights from visual structure",
+    "mitigations": [
+      "Choose layout matching data semantics",
+      "Use concentric layout for centrality",
+      "Use hierarchical layout for dependencies",
+      "Add visual encoding via color/size"
+    ]
+  },
+  {
+    "id": "failure-compound-overlap",
+    "name": "Compound Node Overlap",
+    "description": "Nested compound nodes overlap or render incorrectly.",
+    "symptom": "Child nodes appear outside parent bounds or overlap siblings",
+    "causeCategory": "topology-violation",
+    "cognitiveImpact": "Containment relationships become unclear",
+    "mitigations": [
+      "Validate compound structure",
+      "Use CoSE or fCoSE layout",
+      "Increase compound padding",
+      "Limit nesting depth"
+    ]
+  },
+  {
+    "id": "failure-label-collision",
+    "name": "Label Collision",
+    "description": "Node labels overlap and become unreadable.",
+    "symptom": "Text overlaps, making labels illegible",
+    "causeCategory": "scale-exceeded",
+    "cognitiveImpact": "Users cannot identify nodes without interaction",
+    "mitigations": [
+      "Reduce label length",
+      "Use label positioning algorithm",
+      "Show labels on hover only",
+      "Apply semantic zoom for labels"
+    ]
+  }
+]
