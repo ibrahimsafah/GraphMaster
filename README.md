@@ -218,10 +218,11 @@ The layout taxonomy is derived from [Cytoscape.js](https://js.cytoscape.org/) do
 | Command | Description |
 |---------|-------------|
 | `./setup.sh` | Full setup (start Neo4j + seed data) |
-| `make start` | Start Neo4j |
-| `make stop` | Stop Neo4j |
-| `make clean` | Stop Neo4j and delete all data |
-| `make shell` | Open Cypher CLI |
+| `npm run neo4j:start` | Start Neo4j |
+| `npm run neo4j:stop` | Stop Neo4j |
+| `npm run neo4j:clean` | Stop Neo4j and delete all data |
+| `npm run neo4j:shell` | Open Cypher CLI |
+| `npm run neo4j:logs` | View Neo4j logs |
 | `npm run ingest` | Load/reload data into Neo4j |
 | `npm run queries` | Run sample queries |
 | `npm run build` | Compile TypeScript |

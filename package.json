@@ -8,10 +8,22 @@
     "doc": "docs"
   },
   "scripts": {
+    "setup": "./setup.sh",
     "build": "tsc",
     "ingest": "ts-node src/scripts/ingest.ts",
+    "neo4j:instances": "ts-node src/scripts/neo4j-instances.ts",
+    "node-counts": "ts-node src/scripts/node-counts.ts",
     "queries": "ts-node src/scripts/queries.ts",
+    "api": "ts-node src/server/index.ts",
+    "dev": "concurrently -n api,web -c \"#1f4d6d,#de7f44\" \"npm:api\" \"npm:web:serve\"",
+    "web:serve": "node web/server.js",
+    "neo4j:start": "docker compose up -d",
+    "neo4j:stop": "docker compose down",
+    "neo4j:clean": "docker compose down -v",
+    "neo4j:logs": "docker compose logs -f",
+    "neo4j:shell": "docker compose exec neo4j cypher-shell -u neo4j -p graphmaster",
     "clean": "rm -rf dist",
+    "test": "node -r ts-node/register --test test/**/*.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "keywords": [
@@ -29,11 +41,21 @@
     "node": ">=18.0.0"
   },
   "dependencies": {
+    "@apollo/server": "^4.12.2",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
     "@types/node": "^25.0.9",
+    "cors": "^2.8.5",
+    "dataloader": "^2.2.3",
     "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "graphql": "^16.12.0",
     "neo4j-driver": "^6.0.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
     "zod": "^4.3.5"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
   }
 }

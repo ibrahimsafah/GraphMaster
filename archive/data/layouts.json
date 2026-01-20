@@ -21,7 +21,7 @@
   },
   {
     "id": "layout-breadth-first",
-    "name": "Breadth-First Layout",
+    "name": "Breadth-First",
     "description": "Nodes arranged by distance (hops) from a starting node. Visualizes levels of separation.",
     "family": "hierarchical",
     "supportsCompound": false,
@@ -35,7 +35,7 @@
   },
   {
     "id": "layout-concentric",
-    "name": "Concentric Layout",
+    "name": "Concentric",
     "description": "Nodes arranged in rings around a center based on importance or a metric. Encodes importance via distance from center.",
     "family": "geometric",
     "supportsCompound": false,
@@ -45,7 +45,7 @@
   },
   {
     "id": "layout-grid",
-    "name": "Grid Layout",
+    "name": "Grid",
     "description": "Nodes placed in an evenly spaced grid. Removes layout bias.",
     "family": "geometric",
     "supportsCompound": false,
@@ -55,7 +55,7 @@
   },
   {
     "id": "layout-circle",
-    "name": "Circle Layout",
+    "name": "Circle",
     "description": "Nodes placed evenly around a circle. Neutral, order-agnostic visualization.",
     "family": "geometric",
     "supportsCompound": false,
@@ -65,7 +65,7 @@
   },
   {
     "id": "layout-random",
-    "name": "Random Layout",
+    "name": "Random",
     "description": "Nodes placed arbitrarily. Baseline or reset state for testing.",
     "family": "geometric",
     "supportsCompound": false,
@@ -103,7 +103,7 @@
   },
   {
     "id": "layout-cola",
-    "name": "COLA (Constraint-Based Layout)",
+    "name": "COLA (Constraint-Based)",
     "description": "A force-directed layout with explicit constraints. Balances freedom with control.",
     "family": "constrained",
     "supportsCompound": false,
@@ -157,7 +157,7 @@
   },
   {
     "id": "layout-spread",
-    "name": "Spread Layout",
+    "name": "Spread",
     "description": "Force-directed layout that spreads nodes to use available space evenly.",
     "family": "force-directed",
     "supportsCompound": false,
@@ -167,7 +167,7 @@
   },
   {
     "id": "layout-euler",
-    "name": "Euler Layout",
+    "name": "Euler",
     "description": "Physics simulation with customizable forces. Good for organic, natural-feeling layouts.",
     "family": "force-directed",
     "supportsCompound": false,

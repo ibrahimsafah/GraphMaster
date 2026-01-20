@@ -1,0 +1,372 @@
+[
+  {
+    "name": "FCOSE gene-gene graph",
+    "category": "domain_example",
+    "implied_meaning": "A biological interaction network laid out using fast compound spring embedding",
+    "recommended_domains": [
+      "systems biology",
+      "genomics",
+      "interaction networks"
+    ],
+    "utility": "Visualizes dense biological relationships while preserving clusters",
+    "intuitive_capability": "See functional gene groupings and interaction density"
+  },
+  {
+    "name": "Wine & cheese",
+    "category": "semantic_graph",
+    "implied_meaning": "A semantic compatibility network",
+    "recommended_domains": [
+      "recommendation systems",
+      "knowledge graphs"
+    ],
+    "utility": "Represents subjective or fuzzy relationships",
+    "intuitive_capability": "Reason about why items pair well"
+  },
+  {
+    "name": "SBGN stylesheet",
+    "category": "styling",
+    "implied_meaning": "A stylesheet following Systems Biology Graphical Notation",
+    "recommended_domains": [
+      "biological modeling",
+      "standards-based visualization"
+    ],
+    "utility": "Encodes domain semantics through visual conventions",
+    "intuitive_capability": "Interpret biological meaning directly from visuals"
+  },
+  {
+    "name": "Popper.js extension",
+    "category": "interaction_extension",
+    "implied_meaning": "Anchored popups attached to graph elements",
+    "recommended_domains": [
+      "interactive graph UIs",
+      "inspection tools"
+    ],
+    "utility": "Displays contextual UI elements",
+    "intuitive_capability": "Access details without leaving the graph"
+  },
+  {
+    "name": "Popper.js extension & Tippy.js tooltips",
+    "category": "interaction_extension",
+    "implied_meaning": "Tooltip-enhanced anchored popups",
+    "recommended_domains": [
+      "exploratory analysis",
+      "dense graphs"
+    ],
+    "utility": "Progressive information disclosure",
+    "intuitive_capability": "Learn details without visual clutter"
+  },
+  {
+    "name": "Automove extension",
+    "category": "interaction_extension",
+    "implied_meaning": "Automatic node repositioning based on rules",
+    "recommended_domains": [
+      "graph editors",
+      "constrained diagrams"
+    ],
+    "utility": "Maintains spatial relationships dynamically",
+    "intuitive_capability": "Prevent layout breakage during interaction"
+  },
+  {
+    "name": "Cxtmenu extension",
+    "category": "interaction_extension",
+    "implied_meaning": "Context menus on graph elements",
+    "recommended_domains": [
+      "admin tools",
+      "graph editors"
+    ],
+    "utility": "Provides localized actions",
+    "intuitive_capability": "Act on nodes or edges in place"
+  },
+  {
+    "name": "Edgehandles extension",
+    "category": "interaction_extension",
+    "implied_meaning": "Interactive edge creation via dragging",
+    "recommended_domains": [
+      "diagramming tools",
+      "ontology builders"
+    ],
+    "utility": "Human-driven relationship creation",
+    "intuitive_capability": "Create relationships by gesture"
+  },
+  {
+    "name": "Compound drag-and-drop extension",
+    "category": "interaction_extension",
+    "implied_meaning": "Drag-and-drop support for nested nodes",
+    "recommended_domains": [
+      "hierarchical editors",
+      "system modeling"
+    ],
+    "utility": "Reorganizes hierarchy visually",
+    "intuitive_capability": "Restructure systems by direct manipulation"
+  },
+  {
+    "name": "Circle layout",
+    "category": "layout",
+    "implied_meaning": "Nodes evenly distributed on a circle",
+    "recommended_domains": [
+      "small graphs",
+      "symmetric relationships"
+    ],
+    "utility": "Neutral layout without hierarchy",
+    "intuitive_capability": "Avoid accidental importance signaling"
+  },
+  {
+    "name": "Concentric layout",
+    "category": "layout",
+    "implied_meaning": "Nodes arranged in rings based on a metric",
+    "recommended_domains": [
+      "centrality analysis",
+      "influence networks"
+    ],
+    "utility": "Encodes importance spatially",
+    "intuitive_capability": "Identify core versus peripheral entities"
+  },
+  {
+    "name": "AVSDF layout",
+    "category": "layout",
+    "implied_meaning": "Layout optimized to minimize edge crossings",
+    "recommended_domains": [
+      "dense graphs"
+    ],
+    "utility": "Improves readability",
+    "intuitive_capability": "Follow connections more easily"
+  },
+  {
+    "name": "CiSE layout",
+    "category": "layout",
+    "implied_meaning": "Cluster-aware circular layout",
+    "recommended_domains": [
+      "modular systems",
+      "clustered networks"
+    ],
+    "utility": "Preserves cluster structure",
+    "intuitive_capability": "See grouped circular organization"
+  },
+  {
+    "name": "Grid layout",
+    "category": "layout",
+    "implied_meaning": "Nodes arranged in rows and columns",
+    "recommended_domains": [
+      "debugging",
+      "inspection"
+    ],
+    "utility": "Removes topology bias",
+    "intuitive_capability": "Focus on node attributes"
+  },
+  {
+    "name": "CoSE layout",
+    "category": "layout",
+    "implied_meaning": "Spring-based force-directed layout",
+    "recommended_domains": [
+      "exploratory analysis"
+    ],
+    "utility": "Reveals natural clusters",
+    "intuitive_capability": "Discover emergent structure"
+  },
+  {
+    "name": "CoSE Bilkent layout",
+    "category": "layout",
+    "implied_meaning": "Optimized academic CoSE implementation",
+    "recommended_domains": [
+      "large graphs"
+    ],
+    "utility": "Improves stability and performance",
+    "intuitive_capability": "Scale force layouts reliably"
+  },
+  {
+    "name": "CoSE Bilkent layout (compound)",
+    "category": "layout",
+    "implied_meaning": "Compound-aware CoSE Bilkent layout",
+    "recommended_domains": [
+      "hierarchical systems"
+    ],
+    "utility": "Respects containment during layout",
+    "intuitive_capability": "Understand nested structure clearly"
+  },
+  {
+    "name": "fCoSE layout",
+    "category": "layout",
+    "implied_meaning": "Fast scalable force-directed layout",
+    "recommended_domains": [
+      "large graphs"
+    ],
+    "utility": "High-performance layout",
+    "intuitive_capability": "Explore large graphs interactively"
+  },
+  {
+    "name": "fCoSE layout (compound)",
+    "category": "layout",
+    "implied_meaning": "Fast force layout with hierarchy",
+    "recommended_domains": [
+      "large hierarchical graphs"
+    ],
+    "utility": "Balances speed and structure",
+    "intuitive_capability": "Navigate complex nested systems"
+  },
+  {
+    "name": "fCoSE layout (constraint)",
+    "category": "layout",
+    "implied_meaning": "Force layout with spatial constraints",
+    "recommended_domains": [
+      "rule-based diagrams"
+    ],
+    "utility": "Controls node positioning",
+    "intuitive_capability": "Prevent misleading proximity"
+  },
+  {
+    "name": "Cola layout",
+    "category": "layout",
+    "implied_meaning": "Constraint-based force layout",
+    "recommended_domains": [
+      "structured diagrams"
+    ],
+    "utility": "Applies alignment and spacing rules",
+    "intuitive_capability": "Guide visual meaning deliberately"
+  },
+  {
+    "name": "Cola layout (compound)",
+    "category": "layout",
+    "implied_meaning": "Constraint-based layout with hierarchy",
+    "recommended_domains": [
+      "complex systems"
+    ],
+    "utility": "Combines constraints and containment",
+    "intuitive_capability": "Maintain order across layers"
+  },
+  {
+    "name": "Euler layout",
+    "category": "layout",
+    "implied_meaning": "Region-based layout for overlapping sets",
+    "recommended_domains": [
+      "set visualization"
+    ],
+    "utility": "Represents shared membership",
+    "intuitive_capability": "See overlaps and intersections"
+  },
+  {
+    "name": "Spread layout",
+    "category": "layout",
+    "implied_meaning": "Layout that spreads nodes to reduce overlap",
+    "recommended_domains": [
+      "crowded graphs"
+    ],
+    "utility": "Improves readability",
+    "intuitive_capability": "Reduce clutter"
+  },
+  {
+    "name": "Dagre layout",
+    "category": "layout",
+    "implied_meaning": "Layered layout for directed graphs",
+    "recommended_domains": [
+      "workflows",
+      "pipelines"
+    ],
+    "utility": "Clarifies order and dependency",
+    "intuitive_capability": "Trace processes step by step"
+  },
+  {
+    "name": "Klay layout",
+    "category": "layout",
+    "implied_meaning": "Formal orthogonal layout engine",
+    "recommended_domains": [
+      "architecture diagrams",
+      "UML"
+    ],
+    "utility": "Maximizes precision and clarity",
+    "intuitive_capability": "Produce review-ready diagrams"
+  },
+  {
+    "name": "Breadthfirst layout & images",
+    "category": "layout",
+    "implied_meaning": "Distance-based layout with visual nodes",
+    "recommended_domains": [
+      "education",
+      "storytelling"
+    ],
+    "utility": "Shows propagation with imagery",
+    "intuitive_capability": "Understand reach visually"
+  },
+  {
+    "name": "Animated BFS",
+    "category": "algorithm_visualization",
+    "implied_meaning": "Animated breadth-first traversal",
+    "recommended_domains": [
+      "teaching",
+      "debugging"
+    ],
+    "utility": "Visualizes algorithm execution",
+    "intuitive_capability": "Understand how traversal progresses"
+  },
+  {
+    "name": "Node types",
+    "category": "styling",
+    "implied_meaning": "Multiple node classes",
+    "recommended_domains": [
+      "typed graphs",
+      "ontologies"
+    ],
+    "utility": "Encodes entity roles",
+    "intuitive_capability": "Recognize entity classes instantly"
+  },
+  {
+    "name": "Edge types",
+    "category": "styling",
+    "implied_meaning": "Multiple relationship classes",
+    "recommended_domains": [
+      "knowledge graphs"
+    ],
+    "utility": "Encodes relationship semantics",
+    "intuitive_capability": "Understand how entities relate"
+  },
+  {
+    "name": "Radius types",
+    "category": "styling",
+    "implied_meaning": "Variable node sizes",
+    "recommended_domains": [
+      "metric visualization"
+    ],
+    "utility": "Encodes quantitative values",
+    "intuitive_capability": "See magnitude immediately"
+  },
+  {
+    "name": "Edge arrow types",
+    "category": "styling",
+    "implied_meaning": "Multiple arrowhead styles",
+    "recommended_domains": [
+      "directed graphs"
+    ],
+    "utility": "Clarifies direction and semantics",
+    "intuitive_capability": "Interpret relationship meaning"
+  },
+  {
+    "name": "Labels",
+    "category": "styling",
+    "implied_meaning": "Text annotations",
+    "recommended_domains": [
+      "all graph applications"
+    ],
+    "utility": "Provides explicit naming",
+    "intuitive_capability": "Reduce ambiguity"
+  },
+  {
+    "name": "Compound nodes",
+    "category": "structure",
+    "implied_meaning": "Nodes containing other nodes",
+    "recommended_domains": [
+      "hierarchical systems"
+    ],
+    "utility": "Models part-whole relationships",
+    "intuitive_capability": "Understand nested structure"
+  },
+  {
+    "name": "Linkout example",
+    "category": "integration",
+    "implied_meaning": "Graph elements link to external resources",
+    "recommended_domains": [
+      "dashboards",
+      "exploratory tools"
+    ],
+    "utility": "Integrates graph with other systems",
+    "intuitive_capability": "Use graph as navigation interface"
+  }
+]

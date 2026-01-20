@@ -12,11 +12,14 @@ import { z } from 'zod';
  */
 export const RelationshipTypes = {
   // Domain relationships
-  /** Domain -[PART_OF]-> Domain (subdomain hierarchy) */
+  /** Subdomain -[PART_OF]-> Domain (subdomain hierarchy) */
   PART_OF: 'PART_OF',
   
   /** Domain -[HAS_PATTERN]-> GraphPattern */
   HAS_PATTERN: 'HAS_PATTERN',
+
+  /** GalleryItem -[RECOMMENDED_FOR_DOMAIN]-> Domain */
+  RECOMMENDED_FOR_DOMAIN: 'RECOMMENDED_FOR_DOMAIN',
   
   // Layout <-> ReasoningTask relationships
   /** Layout -[SUPPORTS_TASK]-> ReasoningTask (layout enables this reasoning) */
@@ -110,14 +113,20 @@ export const RelationshipMetadata: Record<RelationshipType, {
 }> = {
   PART_OF: {
     description: 'Subdomain belongs to parent domain',
-    sourceLabel: 'Domain',
+    sourceLabel: 'Subdomain',
     targetLabel: 'Domain',
-    cardinality: 'many-to-many',
+    cardinality: 'many-to-one',
   },
   HAS_PATTERN: {
     description: 'Domain exhibits this graph pattern',
     sourceLabel: 'Domain',
     targetLabel: 'GraphPattern',
+    cardinality: 'many-to-many',
+  },
+  RECOMMENDED_FOR_DOMAIN: {
+    description: 'Gallery item is recommended for this domain',
+    sourceLabel: 'GalleryItem',
+    targetLabel: 'Domain',
     cardinality: 'many-to-many',
   },
   SUPPORTS_TASK: {

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "subdomain-itsm-incident-response",
+    "name": "Incident Response",
+    "slug": "incident-response",
+    "description": "Incident detection, triage, escalation, and resolution across services."
+  },
+  {
+    "id": "subdomain-itsm-change-management",
+    "name": "Change Management",
+    "slug": "change-management",
+    "description": "Approval workflows, risk assessment, and rollout dependencies."
+  },
+  {
+    "id": "subdomain-itsm-service-dependency-mapping",
+    "name": "Service Dependency Mapping",
+    "slug": "service-dependency-mapping",
+    "description": "CMDB-backed service relationships and impact paths."
+  },
+  {
+    "id": "subdomain-knowledge-graphs-entity-resolution",
+    "name": "Entity Resolution",
+    "slug": "entity-resolution",
+    "description": "Identity matching, deduplication, and entity linking across sources."
+  },
+  {
+    "id": "subdomain-knowledge-graphs-ontology-management",
+    "name": "Ontology Management",
+    "slug": "ontology-management",
+    "description": "Schema, taxonomy, and concept modeling for consistent semantics."
+  },
+  {
+    "id": "subdomain-knowledge-graphs-semantic-search",
+    "name": "Semantic Search",
+    "slug": "semantic-search",
+    "description": "Meaning-aware retrieval across linked entities and attributes."
+  },
+  {
+    "id": "subdomain-systems-biology-gene-regulatory-networks",
+    "name": "Gene Regulatory Networks",
+    "slug": "gene-regulatory-networks",
+    "description": "Regulators, targets, and feedback loops in gene expression."
+  },
+  {
+    "id": "subdomain-systems-biology-protein-protein-interactions",
+    "name": "Protein-Protein Interactions",
+    "slug": "protein-protein-interactions",
+    "description": "Interaction networks and complexes among proteins."
+  },
+  {
+    "id": "subdomain-systems-biology-metabolic-pathways",
+    "name": "Metabolic Pathways",
+    "slug": "metabolic-pathways",
+    "description": "Enzymatic reaction chains and pathway flux dependencies."
+  },
+  {
+    "id": "subdomain-social-networks-influence-propagation",
+    "name": "Influence Propagation",
+    "slug": "influence-propagation",
+    "description": "Diffusion of information, influence, and adoption across users."
+  },
+  {
+    "id": "subdomain-social-networks-community-detection",
+    "name": "Community Detection",
+    "slug": "community-detection",
+    "description": "Clusters, groups, and modular structure in social graphs."
+  },
+  {
+    "id": "subdomain-social-networks-trust-reputation",
+    "name": "Trust and Reputation",
+    "slug": "trust-reputation",
+    "description": "Trust edges, reputation scores, and credibility pathways."
+  },
+  {
+    "id": "subdomain-infrastructure-microservices-topology",
+    "name": "Microservices Topology",
+    "slug": "microservices-topology",
+    "description": "Service-to-service calls, dependencies, and ownership boundaries."
+  },
+  {
+    "id": "subdomain-infrastructure-network-segmentation",
+    "name": "Network Segmentation",
+    "slug": "network-segmentation",
+    "description": "Zones, subnets, and access boundaries across infrastructure."
+  },
+  {
+    "id": "subdomain-infrastructure-cloud-resource-dependencies",
+    "name": "Cloud Resource Dependencies",
+    "slug": "cloud-resource-dependencies",
+    "description": "Relationships among compute, storage, network, and IAM resources."
+  },
+  {
+    "id": "subdomain-logistics-route-optimization",
+    "name": "Route Optimization",
+    "slug": "route-optimization",
+    "description": "Shortest paths, constraints, and cost-aware routing."
+  },
+  {
+    "id": "subdomain-logistics-supply-chain-dependencies",
+    "name": "Supply Chain Dependencies",
+    "slug": "supply-chain-dependencies",
+    "description": "Supplier tiers, handoffs, and risk propagation."
+  },
+  {
+    "id": "subdomain-logistics-last-mile-delivery",
+    "name": "Last-Mile Delivery",
+    "slug": "last-mile-delivery",
+    "description": "Delivery routes, hubs, and local capacity constraints."
+  },
+  {
+    "id": "subdomain-workflows-ci-cd-pipelines",
+    "name": "CI/CD Pipelines",
+    "slug": "ci-cd-pipelines",
+    "description": "Build, test, deploy stages with gating and dependencies."
+  },
+  {
+    "id": "subdomain-workflows-approval-workflows",
+    "name": "Approval Workflows",
+    "slug": "approval-workflows",
+    "description": "Multi-step approvals, escalation paths, and decision points."
+  },
+  {
+    "id": "subdomain-workflows-state-machines",
+    "name": "State Machines",
+    "slug": "state-machines",
+    "description": "State transitions, guards, and event-driven flows."
+  },
+  {
+    "id": "subdomain-recommendations-collaborative-filtering",
+    "name": "Collaborative Filtering",
+    "slug": "collaborative-filtering",
+    "description": "User-item interactions and neighborhood similarity."
+  },
+  {
+    "id": "subdomain-recommendations-content-based-similarity",
+    "name": "Content-Based Similarity",
+    "slug": "content-based-similarity",
+    "description": "Attribute-based similarity between items and profiles."
+  },
+  {
+    "id": "subdomain-recommendations-cold-start-onboarding",
+    "name": "Cold-Start Onboarding",
+    "slug": "cold-start-onboarding",
+    "description": "Bootstrapping recommendations for new users or items."
+  },
+  {
+    "id": "subdomain-cybersecurity-attack-path-analysis",
+    "name": "Attack Path Analysis",
+    "slug": "attack-path-analysis",
+    "description": "Paths of privilege escalation across assets."
+  },
+  {
+    "id": "subdomain-cybersecurity-identity-access-control",
+    "name": "Identity and Access Control",
+    "slug": "identity-access-control",
+    "description": "Roles, permissions, and access relationships."
+  },
+  {
+    "id": "subdomain-cybersecurity-vulnerability-exposure",
+    "name": "Vulnerability Exposure",
+    "slug": "vulnerability-exposure",
+    "description": "Vulnerability-to-asset mappings and blast radius."
+  },
+  {
+    "id": "subdomain-genealogy-lineage-trees",
+    "name": "Lineage Trees",
+    "slug": "lineage-trees",
+    "description": "Ancestry lines, parent-child links, and family branches."
+  },
+  {
+    "id": "subdomain-genealogy-dna-match-networks",
+    "name": "DNA Match Networks",
+    "slug": "dna-match-networks",
+    "description": "Shared DNA matches and inferred relationship clusters."
+  },
+  {
+    "id": "subdomain-genealogy-migration-timeline-paths",
+    "name": "Migration and Timeline Paths",
+    "slug": "migration-timeline-paths",
+    "description": "Temporal and geographic movements across generations."
+  }
+]

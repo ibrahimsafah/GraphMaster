@@ -11,17 +11,20 @@ import { Session } from 'neo4j-driver';
 import { getSession, closeDriver, verifyConnection } from './db';
 import {
   DomainSchema,
+  SubdomainSchema,
   LayoutSchema,
   ReasoningTaskSchema,
   GraphPatternSchema,
   ConstraintSchema,
   FailureModeSchema,
   Domain,
+  Subdomain,
   Layout,
   ReasoningTask,
   GraphPattern,
   Constraint,
   FailureMode,
+  GalleryItem,
 } from '../types';
 import { RelationshipTypes, Relationship } from '../types/relationships';
 import { z } from 'zod';
@@ -58,6 +61,7 @@ function loadJson<T>(filePath: string, schema: z.ZodSchema<T>): T[] {
 interface RelationshipsData {
   domainPatterns: Relationship[];
   domainTasks: Relationship[];
+  subdomainDomains: Relationship[];
   layoutSupportsTasks: Relationship[];
   layoutObscuresTasks: Relationship[];
   layoutWorksWithPatterns: Relationship[];
@@ -77,6 +81,85 @@ function loadRelationships(): RelationshipsData {
 }
 
 // =============================================================================
+// GRAPH GALLERY DATA
+// =============================================================================
+
+const GraphGalleryCategorySchema = z.enum([
+  'domain_example',
+  'semantic_graph',
+  'styling',
+  'interaction_extension',
+  'layout',
+  'algorithm_visualization',
+  'structure',
+  'integration',
+]);
+
+type GraphGalleryCategory = z.infer<typeof GraphGalleryCategorySchema>;
+
+const GraphGalleryItemRawSchema = z.object({
+  name: z.string().min(1),
+  category: GraphGalleryCategorySchema,
+  implied_meaning: z.string().min(1),
+  recommended_domains: z.array(z.string()).optional(),
+  utility: z.string().optional(),
+  intuitive_capability: z.string().optional(),
+});
+
+type GraphGalleryItemRaw = z.infer<typeof GraphGalleryItemRawSchema>;
+
+const GALLERY_CATEGORY_LABELS: Record<GraphGalleryCategory, string> = {
+  domain_example: 'DomainExample',
+  semantic_graph: 'SemanticGraph',
+  styling: 'Styling',
+  interaction_extension: 'InteractionExtension',
+  layout: 'LayoutExample',
+  algorithm_visualization: 'AlgorithmVisualization',
+  structure: 'Structure',
+  integration: 'Integration',
+};
+
+interface GraphGalleryItem {
+  category: GraphGalleryCategory;
+  node: GalleryItem;
+}
+
+function slugify(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function normalizeGraphGalleryItem(raw: GraphGalleryItemRaw): GraphGalleryItem {
+  const id = `gallery-${raw.category}-${slugify(raw.name)}`;
+  const recommendedDomains =
+    raw.recommended_domains && raw.recommended_domains.length > 0
+      ? raw.recommended_domains
+      : undefined;
+
+  const node: GalleryItem = {
+    id,
+    name: raw.name,
+    description: raw.implied_meaning,
+    impliedMeaning: raw.implied_meaning,
+    recommendedDomains,
+    utility: raw.utility,
+    intuitiveCapability: raw.intuitive_capability,
+  };
+
+  return { category: raw.category, node };
+}
+
+function loadGraphGallery(): GraphGalleryItem[] {
+  const rawItems = loadJson<GraphGalleryItemRaw>(
+    'graph-gallery.json',
+    GraphGalleryItemRawSchema
+  );
+  return rawItems.map(normalizeGraphGalleryItem);
+}
+
+// =============================================================================
 // SCHEMA SETUP
 // =============================================================================
 
@@ -85,12 +168,14 @@ async function createConstraints(session: Session): Promise<void> {
   
   const constraints = [
     { label: 'Domain', property: 'id' },
+    { label: 'Subdomain', property: 'id' },
     { label: 'Layout', property: 'id' },
     { label: 'ReasoningTask', property: 'id' },
     { label: 'GraphPattern', property: 'id' },
     { label: 'Constraint', property: 'id' },
     { label: 'FailureMode', property: 'id' },
     { label: 'ExampleGraph', property: 'id' },
+    { label: 'GalleryItem', property: 'id' },
   ];
   
   for (const { label, property } of constraints) {
@@ -116,11 +201,14 @@ async function createIndexes(session: Session): Promise<void> {
   const indexes = [
     { label: 'Domain', property: 'name' },
     { label: 'Domain', property: 'slug' },
+    { label: 'Subdomain', property: 'name' },
+    { label: 'Subdomain', property: 'slug' },
     { label: 'Layout', property: 'name' },
     { label: 'ReasoningTask', property: 'name' },
     { label: 'GraphPattern', property: 'name' },
     { label: 'Constraint', property: 'name' },
     { label: 'FailureMode', property: 'name' },
+    { label: 'GalleryItem', property: 'name' },
   ];
   
   for (const { label, property } of indexes) {
@@ -221,6 +309,71 @@ async function ingestRelationships(
 }
 
 // =============================================================================
+// RECOMMENDED DOMAIN MAPPING
+// =============================================================================
+
+const DOMAIN_ALIASES: Record<string, string> = {
+  transportation: 'logistics',
+};
+
+function normalizeDomainKey(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function buildDomainLookup(domains: Domain[]): Map<string, Domain> {
+  const lookup = new Map<string, Domain>();
+  for (const domain of domains) {
+    lookup.set(normalizeDomainKey(domain.name), domain);
+    lookup.set(normalizeDomainKey(domain.slug), domain);
+  }
+  return lookup;
+}
+
+function resolveDomain(
+  value: string,
+  lookup: Map<string, Domain>
+): Domain | undefined {
+  const key = normalizeDomainKey(value);
+  const alias = DOMAIN_ALIASES[key];
+  const resolvedKey = alias ? normalizeDomainKey(alias) : key;
+  return lookup.get(resolvedKey);
+}
+
+function buildGalleryDomainRelationships(
+  galleryItems: GraphGalleryItem[],
+  domains: Domain[]
+): { relationships: Relationship[]; unmatched: string[] } {
+  const lookup = buildDomainLookup(domains);
+  const relationships: Relationship[] = [];
+  const unmatched = new Set<string>();
+
+  for (const item of galleryItems) {
+    const recommended = item.node.recommendedDomains || [];
+    for (const domainName of recommended) {
+      const domain = resolveDomain(domainName, lookup);
+      if (!domain) {
+        unmatched.add(domainName);
+        continue;
+      }
+
+      relationships.push({
+        type: 'RECOMMENDED_FOR_DOMAIN',
+        sourceId: item.node.id,
+        targetId: domain.id,
+        properties: {
+          input: domainName,
+        },
+      });
+    }
+  }
+
+  return { relationships, unmatched: Array.from(unmatched).sort() };
+}
+
+// =============================================================================
 // MAIN INGESTION ORCHESTRATOR
 // =============================================================================
 
@@ -251,12 +404,15 @@ async function ingest(): Promise<IngestionStats> {
   // Load and validate all data
   console.log('\n📂 Loading and validating data...');
   const domains = loadJson<Domain>('domains.json', DomainSchema);
+  const subdomains = loadJson<Subdomain>('subdomains.json', SubdomainSchema);
   const layouts = loadJson<Layout>('layouts.json', LayoutSchema);
   const tasks = loadJson<ReasoningTask>('reasoning-tasks.json', ReasoningTaskSchema);
   const patterns = loadJson<GraphPattern>('graph-patterns.json', GraphPatternSchema);
   const constraints = loadJson<Constraint>('constraints.json', ConstraintSchema);
   const failureModes = loadJson<FailureMode>('failure-modes.json', FailureModeSchema);
   const relationships = loadRelationships();
+  const galleryItems = loadGraphGallery();
+  const galleryDomainResult = buildGalleryDomainRelationships(galleryItems, domains);
   
   const session = getSession();
   
@@ -268,11 +424,31 @@ async function ingest(): Promise<IngestionStats> {
     // Ingest nodes
     console.log('\n📥 Ingesting nodes...');
     stats.nodes['Domain'] = await ingestNodes(session, 'Domain', domains);
+    stats.nodes['Subdomain'] = await ingestNodes(session, 'Subdomain', subdomains);
     stats.nodes['Layout'] = await ingestNodes(session, 'Layout', layouts);
     stats.nodes['ReasoningTask'] = await ingestNodes(session, 'ReasoningTask', tasks);
     stats.nodes['GraphPattern'] = await ingestNodes(session, 'GraphPattern', patterns);
     stats.nodes['Constraint'] = await ingestNodes(session, 'Constraint', constraints);
     stats.nodes['FailureMode'] = await ingestNodes(session, 'FailureMode', failureModes);
+    
+    const galleryByLabel = new Map<string, GalleryItem[]>();
+    for (const item of galleryItems) {
+      const label = GALLERY_CATEGORY_LABELS[item.category];
+      if (!label) {
+        continue;
+      }
+      const items = galleryByLabel.get(label) || [];
+      items.push(item.node);
+      galleryByLabel.set(label, items);
+    }
+    
+    for (const [label, items] of galleryByLabel.entries()) {
+      stats.nodes[label] = await ingestNodes(
+        session,
+        `GalleryItem:${label}`,
+        items
+      );
+    }
     
     stats.totalNodes = Object.values(stats.nodes).reduce((a, b) => a + b, 0);
     
@@ -285,6 +461,10 @@ async function ingest(): Promise<IngestionStats> {
     
     stats.relationships['REQUIRES_TASK'] = await ingestRelationships(
       session, relationships.domainTasks, 'Domain', 'ReasoningTask', 'REQUIRES_TASK'
+    );
+
+    stats.relationships['PART_OF'] = await ingestRelationships(
+      session, relationships.subdomainDomains, 'Subdomain', 'Domain', 'PART_OF'
     );
     
     stats.relationships['SUPPORTS_TASK'] = await ingestRelationships(
@@ -318,6 +498,20 @@ async function ingest(): Promise<IngestionStats> {
     stats.relationships['CAN_CAUSE'] = await ingestRelationships(
       session, relationships.layoutCanCauseFailure, 'Layout', 'FailureMode', 'CAN_CAUSE'
     );
+
+    stats.relationships['RECOMMENDED_FOR_DOMAIN'] = await ingestRelationships(
+      session,
+      galleryDomainResult.relationships,
+      'GalleryItem',
+      'Domain',
+      'RECOMMENDED_FOR_DOMAIN'
+    );
+    
+    if (galleryDomainResult.unmatched.length > 0) {
+      console.warn(
+        `  ⚠ Unmatched recommended domains: ${galleryDomainResult.unmatched.join(', ')}`
+      );
+    }
     
     stats.totalRelationships = Object.values(stats.relationships).reduce((a, b) => a + b, 0);
     

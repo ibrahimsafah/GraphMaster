@@ -35,6 +35,19 @@ export const DomainSchema = BaseNodeSchema.extend({
 export type Domain = z.infer<typeof DomainSchema>;
 
 // =============================================================================
+// SUBDOMAIN
+// =============================================================================
+
+export const SubdomainSchema = BaseNodeSchema.extend({
+  /** Examples: "incident-response", "entity-resolution" */
+  slug: z.string().regex(/^[a-z0-9-]+$/).describe('URL-safe identifier'),
+  /** Example use cases in this subdomain */
+  useCases: z.array(z.string()).optional(),
+});
+
+export type Subdomain = z.infer<typeof SubdomainSchema>;
+
+// =============================================================================
 // LAYOUT
 // =============================================================================
 
@@ -194,17 +207,64 @@ export const ExampleGraphSchema = BaseNodeSchema.extend({
 export type ExampleGraph = z.infer<typeof ExampleGraphSchema>;
 
 // =============================================================================
+// GRAPH GALLERY ITEMS
+// =============================================================================
+
+export const GalleryItemSchema = BaseNodeSchema.extend({
+  impliedMeaning: z.string().describe('Implied meaning or narrative'),
+  recommendedDomains: z.array(z.string()).optional(),
+  utility: z.string().optional(),
+  intuitiveCapability: z.string().optional(),
+});
+
+export type GalleryItem = z.infer<typeof GalleryItemSchema>;
+
+export const DomainExampleSchema = GalleryItemSchema.extend({});
+export type DomainExample = z.infer<typeof DomainExampleSchema>;
+
+export const SemanticGraphSchema = GalleryItemSchema.extend({});
+export type SemanticGraph = z.infer<typeof SemanticGraphSchema>;
+
+export const StylingSchema = GalleryItemSchema.extend({});
+export type Styling = z.infer<typeof StylingSchema>;
+
+export const InteractionExtensionSchema = GalleryItemSchema.extend({});
+export type InteractionExtension = z.infer<typeof InteractionExtensionSchema>;
+
+export const LayoutExampleSchema = GalleryItemSchema.extend({});
+export type LayoutExample = z.infer<typeof LayoutExampleSchema>;
+
+export const AlgorithmVisualizationSchema = GalleryItemSchema.extend({});
+export type AlgorithmVisualization = z.infer<typeof AlgorithmVisualizationSchema>;
+
+export const StructureSchema = GalleryItemSchema.extend({});
+export type Structure = z.infer<typeof StructureSchema>;
+
+export const IntegrationSchema = GalleryItemSchema.extend({});
+export type Integration = z.infer<typeof IntegrationSchema>;
+
+// =============================================================================
 // UNION TYPE FOR ALL NODES
 // =============================================================================
 
 export type GraphmasterNode = 
   | Domain 
+  | Subdomain
   | Layout 
   | ReasoningTask 
   | GraphPattern 
   | Constraint 
   | FailureMode 
-  | ExampleGraph;
+  | ExampleGraph
+  | GalleryItem
+  | DomainExample
+  | SemanticGraph
+  | Styling
+  | InteractionExtension
+  | LayoutExample
+  | AlgorithmVisualization
+  | Structure
+  | Integration;
 
 // =============================================================================
 // NODE LABELS (for Neo4j)
@@ -212,12 +272,22 @@ export type GraphmasterNode =
 
 export const NodeLabels = {
   Domain: 'Domain',
+  Subdomain: 'Subdomain',
   Layout: 'Layout',
   ReasoningTask: 'ReasoningTask',
   GraphPattern: 'GraphPattern',
   Constraint: 'Constraint',
   FailureMode: 'FailureMode',
   ExampleGraph: 'ExampleGraph',
+  GalleryItem: 'GalleryItem',
+  DomainExample: 'DomainExample',
+  SemanticGraph: 'SemanticGraph',
+  Styling: 'Styling',
+  InteractionExtension: 'InteractionExtension',
+  LayoutExample: 'LayoutExample',
+  AlgorithmVisualization: 'AlgorithmVisualization',
+  Structure: 'Structure',
+  Integration: 'Integration',
 } as const;
 
 export type NodeLabel = typeof NodeLabels[keyof typeof NodeLabels];
